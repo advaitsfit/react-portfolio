@@ -1,24 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { lazy, Suspense } from "react";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import "./App.css";
+
+const About = lazy(() => import("./sections/About"));
+const Projects = lazy(() => import("./sections/Projects"));
+const Skills = lazy(() => import("./sections/Skills"));
+const Resume = lazy(() => import("./sections/Resume"));
+const Contact = lazy(() => import("./sections/Contact"));
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Navbar />
+      <Suspense fallback={<p className="loading">Loading...</p>}>
+        <About />
+        <Projects />
+        <Skills />
+        <Resume />
+        <Contact />
+      </Suspense>
+      <Footer />
+    </>
   );
 }
 
